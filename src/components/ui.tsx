@@ -55,7 +55,7 @@ export function Button({
   );
 }
 
-export function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+export function SectionTitle({ title, subtitle }: { title: ReactNode; subtitle?: string }) {
   return (
     <div className="mx-auto mb-10 max-w-md text-center">
       <h2 className="text-2xl font-semibold md:text-3xl">{title}</h2>
