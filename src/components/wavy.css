@@ -1,0 +1,14 @@
+@keyframes wavy {
+  0%, 40%, 100% { transform: translateY(0); color: var(--fg); }
+  20% { transform: translateY(-0.35em); color: var(--accent); }
+}
+
+.wavy-letter {
+  display: inline-block;
+  animation: wavy 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wavy-letter { animation: none; }
+}

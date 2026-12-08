@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { faqs } from "@/data/content";
 import { SectionTitle } from "./ui";
+import WavyText from "./WavyText";
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section id="faq" className="container-x scroll-mt-20 py-12">
-      <SectionTitle title="Frequently Asked Questions" subtitle="Wanna ask something?" />
+      <SectionTitle title={<WavyText text="Frequently Asked Questions" />} subtitle="Wanna ask something?" />
       <div className="grid items-start gap-x-10 md:grid-cols-2">
         {faqs.map((f, i) => (
           <div key={f.q} className="border-b border-line">

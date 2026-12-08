@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { ButtonLink, SectionTitle } from "./ui";
+import WavyText from "./WavyText";
 
 export default function About() {
   return (
     <section id="about" className="container-x scroll-mt-20 py-12">
-      <SectionTitle title="About Us" subtitle="Moonlit Wardrobe is a fashion label for every occasion." />
+      <SectionTitle title={<WavyText text="About Us" />} subtitle="Moonlit Wardrobe is a fashion label for every occasion." />
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-strong">
           <Image src="/items/suit.png" alt="Moonlit Wardrobe suit" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_25%]" />
