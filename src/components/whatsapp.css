@@ -1,0 +1,36 @@
+/* ---------- Floating WhatsApp button ---------- */
+@keyframes wa-enter { from { opacity: 0; transform: translateY(80px) scale(0.3) rotate(-180deg); } }
+@keyframes wa-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+@keyframes wa-glow { 50% { box-shadow: 0 0 34px 8px rgb(37 211 102 / 0.65); } }
+@keyframes wa-shake {
+  0%, 70%, 100% { transform: rotate(0) scale(1); }
+  74% { transform: rotate(-18deg) scale(1.15); }
+  78% { transform: rotate(15deg) scale(1.15); }
+  82% { transform: rotate(-10deg) scale(1.1); }
+  86% { transform: rotate(6deg); }
+  90% { transform: rotate(0); }
+}
+@keyframes wa-bubble {
+  0%, 8% { opacity: 0; transform: translateX(14px) scale(0.8); }
+  14%, 60% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; transform: translateX(14px) scale(0.8); }
+}
+
+.wa-enter { animation: wa-enter 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.8s backwards; }
+.wa-circle {
+  background: linear-gradient(135deg, #5df08a, #25d366 45%, #0f9d58);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  animation: wa-glow 2.4s ease-in-out infinite;
+}
+.wa-ring { animation: wa-ring 2.4s ease-out infinite; }
+.wa-shake { animation: wa-shake 4s ease-in-out 2s infinite; }
+
+/* The bubble comes and goes on its own, and stays while the button is hovered or focused. */
+.wa-bubble { animation: wa-bubble 12s ease-in-out infinite backwards; }
+.wa-button:hover .wa-bubble,
+.wa-button:focus-visible .wa-bubble { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-enter, .wa-circle, .wa-ring, .wa-shake, .wa-bubble { animation: none; }
+  .wa-ring, .wa-button:not(:hover, :focus-visible) .wa-bubble { opacity: 0; }
+}
